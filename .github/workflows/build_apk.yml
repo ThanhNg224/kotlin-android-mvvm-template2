@@ -22,6 +22,11 @@ jobs:
           distribution: "temurin"
           java-version: 17
 
+      - name: Set up Android SDK Platform 37.1
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-37.1"
+
       - name: Set up debug keystore
         run: |
           mkdir -p ~/.android

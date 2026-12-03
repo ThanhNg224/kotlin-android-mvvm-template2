@@ -45,13 +45,17 @@ The project includes a single module **`app`**, with following packages:
 - **Session handling:** Login writes the user session to DataStore so relaunching the app bypasses auth until logout or data reset.
 
 
+## Project Setup 🛠️
+
+- Use JDK 17 and install Android SDK Platform 37.1 using Android Studio or `sdkmanager "platforms;android-37.1"`. Compile SDK 37.1 is required by the Compose libraries; the app still targets API 37 and supports devices from API 24.
+
 ## Build & Quality 🧪
 
 - Build and install debug: `./gradlew :app:installDebug`
 - Run unit tests: `./gradlew testDebugUnitTest`
 - Run instrumented tests (use a running emulator/managed device): `./gradlew connectedDebugAndroidTest`
 - Static analysis: `./gradlew detekt`
-- Dependency updates and security: GitHub Actions workflow and Dependabot are configured; see `.github/workflows/android.yaml`.
+- Dependabot opens update PRs but does not merge them automatically. Review the diff and wait for Detekt, unit tests, and the debug APK build in [Android CI](.github/workflows/build_apk.yml) before merging.
 
 ## Project Structure 🗺️
 

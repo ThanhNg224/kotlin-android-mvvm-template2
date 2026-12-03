@@ -17,7 +17,9 @@ detekt {
 android {
     // TODO: Set Namespace
     namespace = "com.thanhng224.app"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         // TODO: Set Package Name
